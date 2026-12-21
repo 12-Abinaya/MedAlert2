@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Medicine Reminder</title>
+<meta name="claude:search" content="Daily Medicine Reminder: purple mobile pill reminder app with splash, login, home tiles, add medicine, schedule, reminder popup with Took It and Snooze, history and monthly health report.">
+<meta name="theme-color" content="#5b2ebf">
+<style>
+:root{--bg:#f1eaff;--card:#fff;--ink:#2d1763;--mut:#7c6ca3;--pri:#5b2ebf;--pri2:#7a4fe0;--ok:#22b04a;--bad:#e03131;--line:#e3d8fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1230;--card:#2a1d4d;--ink:#f0eaff;--mut:#b6a8da;--pri:#8a62f0;--pri2:#9d7bf5;--line:#40307a}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg),var(--bg))}
+.bar{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:16px 14px 20px;display:flex;align-items:center;font-weight:700;font-size:20px;border-radius:0 0 22px 22px}
+.bar button{background:none;border:0;color:#fff;font-size:26px;width:40px;height:32px}
+.bar span{flex:1;text-align:center}
+main{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.fld{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:0 14px;box-shadow:0 2px 6px rgba(91,46,191,.1)}
+.fld i{font-style:normal;font-size:18px}
+.fld input,.fld select{flex:1;border:0;background:none;padding:15px 0;color:var(--ink);font-size:16px;outline:0;min-width:0}
+button.p{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;width:100%;box-shadow:0 4px 10px rgba(91,46,191,.3)}
+button.o{background:var(--card);color:var(--pri);border:2px solid var(--pri);border-radius:12px;padding:13px;font-weight:700;width:100%;font-size:16px}
+.tabs{display:flex;gap:10px}
+.tabs button{flex:1;padding:13px;border-radius:12px;border:2px solid var(--pri);font-weight:700;font-size:17px;background:var(--card);color:var(--pri)}
+.tabs .on{background:var(--pri);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:var(--card);border:0;border-radius:16px;padding:20px 8px;font-weight:700;color:var(--ink);font-size:15px;line-height:1.3;box-shadow:0 2px 8px rgba(91,46,191,.12)}
+.tile b{display:block;font-size:36px;margin-bottom:4px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(91,46,191,.1)}
+.card .ic{font-size:30px}
+.card .tx{flex:1}
+.card small{color:var(--mut)}
+.tag{font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px;background:var(--ok);color:#fff;border:0}
+.dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;background:var(--ok)}
+.dot.bad{background:var(--bad)}
+.nav{display:flex;background:linear-gradient(135deg,var(--pri),var(--pri2));border-radius:22px 22px 0 0}
+.nav button{flex:1;background:none;border:0;color:#fff;padding:10px 4px;font-weight:600;font-size:13px}
+.nav b{display:block;font-size:20px}
+.center{text-align:center}
+.big{font-size:38px;font-weight:800;line-height:1.1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats>div{background:var(--card);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.chart{display:flex;gap:8px;align-items:flex-end;height:150px;background:var(--card);border-radius:14px;padding:12px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mut)}
+.chart i{display:block;width:100%;background:linear-gradient(var(--pri2),var(--pri));border-radius:5px 5px 0 0;min-height:3px}
+.err{color:var(--bad);min-height:20px;font-size:14px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal>div{background:var(--card);border-radius:20px;padding:24px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.hide{display:none!important}
+.hero{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ttl{font-size:30px;font-weight:800;color:var(--pri);line-height:1.15}
+.wel{background:var(--card);border-radius:18px;padding:14px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(91,46,191,.12)}
+.av{width:70px;height:70px;border-radius:50%;background:#d9c9f7;display:flex;align-items:center;justify-content:center;font-size:42px}
+.bottle{font-size:90px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="modal hide"><div id="mbox"></div></div>
+<script>
+var S={names:{},users:{},meds:[],hist:[],user:null,fam:false},fired={},snz=[],scr="splash",tab="login";
+try{var d=JSON.parse(localStorage.getItem("dmr")||"null");if(d){S.users=d.users||{};S.names=d.names||{};S.meds=d.meds||[];S.hist=d.hist||[]}}catch(e){}
+function save(){try{localStorage.setItem("dmr",JSON.stringify({names:S.names,users:S.users,meds:S.meds,hist:S.hist}))}catch(e){}}
+function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return String(x)}
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function t12(t){var p=t.split(":"),H=+p[0];return(H%12||12)+":"+p[1]+(H<12?" AM":" PM")}
+function pad(n){return(n<10?"0":"")+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function go(s){scr=s;draw();window.scrollTo(0,0)}
+function bar(t,b){return'<div class="bar">'+(b?'<button onclick="go(\''+b+'\')">←</button>':'<button>☰</button>')+'<span>'+t+'</span>'+(b?'<button></button>':'<button onclick="testRem()">🔔</button>')+'</div>'}
+function nav(){return'<div class="nav"><button onclick="go(\'home\')"><b>🏠</b>Home</button><button onclick="go(\'report\')"><b>📊</b>Reports</button><button onclick="go(\'profile\')"><b>👤</b>Profile</button></div>'}
+function mine(a){return a.filter(function(x){return x.owner===S.user})}
+var LOGO='<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="58" cy="62" r="46" fill="none" stroke="#5b2ebf" stroke-width="7"/><g transform="rotate(-40 52 56)"><rect x="22" y="42" width="62" height="28" rx="14" fill="#8a62f0"/><rect x="53" y="42" width="31" height="28" rx="14" fill="#5b2ebf"/></g><circle cx="86" cy="86" r="22" fill="#f1eaff" stroke="#5b2ebf" stroke-width="5"/><path d="M86 72v15h11" stroke="#5b2ebf" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M92 14v22M81 25h22" stroke="#5b2ebf" stroke-width="7" stroke-linecap="round"/></svg>';
+var V={
+splash:function(){return'<main class="hero" style="justify-content:center;flex:1">'+LOGO+'<div class="ttl">Daily<br>Medicine Reminder</div><p>Take Your Medicine On Time…<br>Live Healthy Life</p><button class="p" style="width:200px;margin-top:30px">⟳ Loading…</button></main>'},
+login:function(){return'<main><div class="hero">'+LOGO.replace('120','90').replace('120','90')+'<div class="ttl" style="font-size:26px">Daily<br>Medicine Reminder</div></div><div class="center" style="font-size:22px;font-weight:800">Login</div><div class="fld"><i>✉️</i><input id="em" type="email" placeholder="Email Address" autocomplete="username"></div><div class="fld"><i>🔒</i><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><i onclick="var p=$(\'#pw\');p.type=p.type==\'password\'?\'text\':\'password\'">👁</i></div><button class="p" onclick="login()">Login</button><div class="err" id="err"></div><div class="center" style="color:var(--mut)">— OR —</div><button class="o" onclick="famLogin()">👨‍👩‍👧 Login as Family Member</button><p class="center">New user? <b style="color:var(--pri)" onclick="go(\'register\')">Register here</b></p></main>'},
+register:function(){return'<main><div class="hero">'+LOGO.replace('120','90').replace('120','90')+'<div class="ttl" style="font-size:26px">Create Account</div></div><div class="fld"><i>👤</i><input id="rn" placeholder="Your Name"></div><div class="fld"><i>✉️</i><input id="em" type="email" placeholder="Email Address"></div><div class="fld"><i>🔒</i><input id="pw" type="password" placeholder="Password (4+ characters)"></div><div class="fld"><i>🔒</i><input id="pw2" type="password" placeholder="Confirm Password"></div><button class="p" onclick="reg()">Register</button><div class="err" id="err"></div><p class="center">Already registered? <b style="color:var(--pri)" onclick="go(\'login\')">Login</b></p></main>'},
+home:function(){var n=S.names[S.user]||S.user.split("@")[0];n=n.charAt(0).toUpperCase()+n.slice(1);return bar("Home")+'<main><div class="wel"><div class="av">👩</div><div><b style="font-size:22px">Welcome,<br>'+esc(n)+' 👋</b><br><small>Stay Healthy &amp; Take Care!</small></div></div><div class="grid"><button class="tile '+(S.fam?"hide":"")+'" onclick="go(\'add\')"><b>💊</b>Add<br>Medicine</button><button class="tile" onclick="go(\'sched\')"><b>📅</b>View<br>Schedule</button><button class="tile" onclick="askNotif()"><b>⏰</b>Reminder<br>Set</button><button class="tile" onclick="go(\'hist\')"><b>📊</b>Medicine<br>History</button><button class="tile" onclick="go(\'report\')"><b>❤️</b>Health<br>Record</button><button class="tile" onclick="go(\'profile\')"><b>⚙️</b>Settings</button></div></main>'+nav()},
+add:function(){return bar("Add Medicine","home")+'<main><div class="bottle">🧴</div><div class="fld"><i>✉️</i><input id="mn" placeholder="Medicine Name"></div><div class="fld"><i>📋</i><select id="mt"><option value="">Select Type</option><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Drops</option></select></div><div class="fld"><i>💊</i><input id="md" placeholder="Dosage (e.g. 1 Tablet)"></div><div class="fld"><i>🕘</i><input id="mtm" type="time" aria-label="Select Time"></div><div class="fld"><i>📅</i><input id="mx" type="date" aria-label="Expiry Date"></div><div class="fld"><i>👨‍👩‍👧</i><select id="mf"><option>Self</option><option>Father</option><option>Mother</option><option>Spouse</option><option>Child</option><option>Other</option></select></div><div class="err" id="err"></div><button class="p" onclick="addMed()">Save Medicine</button></main>'},
+sched:function(){var m=mine(S.meds).sort(function(a,b){return a.time<b.time?-1:1});var ic=["💊","🟡","🔵","💉"];var r=m.map(function(x,i){return'<div class="card"><div class="ic">'+ic[i%3]+'</div><div class="tx"><b>'+esc(x.name)+'</b> <small>('+esc(x.f)+')</small><br><small>'+esc(x.dose)+' - '+t12(x.time)+'</small></div><span class="tag">Today</span>'+(S.fam?"":'<button class="tag bad" onclick="del('+x.id+')">✕</button>')+'</div>'}).join("");return bar("Medicine Schedule","home")+'<main>'+(r||'<p class="center">No medicines yet. Add one!</p>')+'</main>'+nav()},
+hist:function(){var mo=ymd(new Date()).slice(0,7);var m=mine(S.hist).filter(function(x){return x.date.slice(0,7)===mo}).reverse();var r=m.map(function(x){var ok=x.st==="taken";return'<div class="card"><div class="dot '+(ok?"":"bad")+'">'+(ok?"✓":"✕")+'</div><div class="tx"><b>'+esc(x.name)+'</b><br><small>'+(ok?"Taken":"Missed")+' on '+x.date+', '+t12(x.time)+'</small></div></div>'}).join("");return bar("Medicine History","home")+'<main><div class="fld" style="width:60%"><select><option>This Month</option></select></div>'+(r||'<p class="center">No history this month.</p>')+'</main>'+nav()},
+report:function(){var mo=ymd(new Date()).slice(0,7);var m=mine(S.hist).filter(function(x){return x.date.slice(0,7)===mo});var tk=m.filter(function(x){return x.st==="taken"});var ms=m.length-tk.length,tot=m.length||1;var c=[0,0,0,0,0,0,0];tk.forEach(function(x){c[new Date(x.date+"T00:00").getDay()]++});var top=Math.max.apply(null,c)||1;var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];var bars=c.map(function(v,i){return'<div><i style="height:'+Math.max(v/top*100,2)+'%"></i>'+D[i]+'</div>'}).join("");return bar("Health Report","home")+'<main><div class="stats"><div>Medicine Taken<div class="big" style="color:var(--ok)">'+tk.length+'</div><span style="color:var(--ok)">('+Math.round(tk.length/tot*100)+'%)</span></div><div>Missed<div class="big" style="color:var(--bad)">'+ms+'</div><span style="color:var(--bad)">('+(m.length?Math.round(ms/tot*100):0)+'%)</span></div></div><b class="center" style="font-size:19px">Monthly Report</b><div class="chart">'+bars+'</div><div class="card" style="background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700"><span class="ic">💜</span><div>'+(ms<=tk.length?"Good Job!<br>Keep Taking Your Medicine 😊":"Try not to miss doses!")+'</div></div></main>'+nav()},
+profile:function(){return bar("Profile","home")+'<main class="center"><div class="av" style="margin:10px auto;width:90px;height:90px;font-size:56px">👩</div><b>'+esc(S.user)+'</b>'+(S.fam?'<small>Family member (view only)</small>':'')+'<button class="o" onclick="testRem()">🔔 Test Reminder</button><button class="o" onclick="askNotif()">Enable Notifications</button><button class="p" onclick="logout()">Logout</button></main>'+nav()}
+};
+function draw(){$("#app").innerHTML=V[scr]()}
+function err(t){var e=$("#err");if(e){e.style.color="";e.textContent=t}}
+function login(){var e=$("#em").value.trim().toLowerCase();if(S.users[e]&&S.users[e]===h($("#pw").value)){S.user=e;S.fam=false;go("home")}else err("Wrong email or password")}
+function reg(){var n=$("#rn").value.trim(),e=$("#em").value.trim().toLowerCase(),p=$("#pw").value;if(!n)return err("Enter your name");if(e.indexOf("@")<1)return err("Enter a valid email");if(p.length<4)return err("Password must be 4+ characters");if(p!==$("#pw2").value)return err("Passwords do not match");if(S.users[e])return err("Account already exists, please login");S.users[e]=h(p);S.names[e]=n;save();go("login");$("#em").value=e;var x=$("#err");x.style.color="var(--ok)";x.textContent="Registered successfully! Now login."}
+function famLogin(){var e=$("#em").value.trim().toLowerCase();if(S.users[e]){S.user=e;S.fam=true;go("home")}else err("Enter the account email first")}
+function logout(){S.user=null;tab="login";go("login")}
+function addMed(){var n=$("#mn").value.trim(),t=$("#mt").value,d=$("#md").value.trim(),tm=$("#mtm").value;if(!n||!t||!d||!tm)return err("Fill name, type, dosage and time");S.meds.push({id:Date.now(),owner:S.user,name:n,type:t,dose:d,time:tm,exp:$("#mx").value,f:$("#mf").value});save();go("sched")}
+function del(id){S.meds=S.meds.filter(function(x){return x.id!==id});save();draw()}
+function askNotif(){try{if("Notification"in window)Notification.requestPermission()}catch(e){}go("sched")}
+function beep(){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},500)}catch(e){}}
+function testRem(){remind({id:0,name:"Paracetamol",dose:"1 Tablet"},false)}
+function remind(m,rec){beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+try{if("Notification"in window&&Notification.permission==="granted")new Notification("Medicine Reminder!",{body:"Time to take "+m.name+" ("+m.dose+")"})}catch(e){}
+$("#mbox").innerHTML='<div style="font-size:50px">🔔</div><b style="font-size:23px;color:var(--pri)">Medicine Reminder!</b><div>Time to take:</div><b style="font-size:22px">'+esc(m.name)+'</b><div><b>('+esc(m.dose)+')</b></div><button class="p" id="b1">I Took It</button><button class="o" id="b2">Snooze (10 min)</button><button style="background:none;border:0;color:var(--mut)" id="b3">Skip (mark missed)</button>';
+$("#modal").classList.remove("hide");
+function log(s){if(rec!==false){var n=new Date();S.hist.push({owner:S.user,name:m.name,st:s,date:ymd(n),time:pad(n.getHours())+":"+pad(n.getMinutes())});save()}$("#modal").classList.add("hide")}
+$("#b1").onclick=function(){log("taken")};
+$("#b2").onclick=function(){snz.push({at:Date.now()+6e5,m:m});$("#modal").classList.add("hide")};
+$("#b3").onclick=function(){log("missed")}}
+setInterval(function(){if(!S.user||!$("#modal").classList.contains("hide"))return;var n=new Date(),hm=pad(n.getHours())+":"+pad(n.getMinutes()),td=ymd(n);
+for(var i=0;i<S.meds.length;i++){var m=S.meds[i];if(m.owner===S.user&&m.time===hm&&fired[m.id]!==td){fired[m.id]=td;return remind(m)}}
+for(var j=0;j<snz.length;j++){if(Date.now()>=snz[j].at){var s=snz.splice(j,1)[0];return remind(s.m)}}},15000);
+draw();setTimeout(function(){go("login")},1500);
+</script>
+</body>
+</html>
